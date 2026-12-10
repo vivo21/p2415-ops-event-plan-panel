@@ -193,3 +193,18 @@ export function countExactPixels(img: PngImage, hex: string): number {
 export function sha256(path: string): string {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
 }
+
+/**
+ * sha256 of a **text** file after normalizing line endings.
+ *
+ * 为什么不能用原始字节：交付仓库在客户机器上检出时，git 会把 CRLF 归一成 LF
+ * （提交时也一样）。本机 index.html / vite.config.ts 是 CRLF，入仓后变 LF，
+ * 原始哈希必然不同——于是「源码指纹」在全新 clone 里对不上，
+ * 客户跑测试看到的是红，而这跟「有人偷偷改过源码」完全是两件事。
+ * 指纹要证明的是内容没被改过，不是换行风格没被改过。
+ * 二进制（PNG）仍用 sha256：字节就是内容。
+ */
+export function sha256Text(path: string): string {
+  const text = readFileSync(path, "utf8").replace(/\r\n/g, "\n");
+  return createHash("sha256").update(text, "utf8").digest("hex");
+}

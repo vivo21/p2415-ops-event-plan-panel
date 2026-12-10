@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T23:26:15.686Z",
+  "generated_at": "2026-12-10T00:54:55.067Z",
   "viewport": {
     "width": 1600,
     "height": 1000
@@ -7,18 +7,18 @@
   "port": 2415,
   "fingerprint": {
     "sources": {
-      "index.html": "7c0549837e2afce2314829c89a8d144bc5292585d6c8cf4badadc568e2c4e136",
-      "vite.config.ts": "1056874d217841480e5f1b92aa87da618b5dc096923caad382906e98377b55d7",
+      "index.html": "9d17aeb9fc41f2ce0cb81cf416262daec39b3dd60ea7d814117e8a9dda86582b",
+      "vite.config.ts": "29b7a35ffae738b91932fe032bf2d02c4337e01eb2e0f071340713e74828f943",
       "src/pages/ops/eventplan/EventPlanPage.tsx": "7f15bf18ac39e96859725e84e6cce3a89d41e8f9f26001edb0c15d6491bdb0c3",
-      "src/pages/ops/eventplan/PlanForm.tsx": "ad7eb5e4ef78509006a33e5a497e8226704aec905c22fa038b77389c8e90a376",
-      "src/pages/ops/eventplan/SectionPreview.tsx": "87a787136e6faaeb6b00eefa18fb9e5e271d25532ff24e77831ca783bdb32773",
-      "src/pages/ops/eventplan/RewriteModal.tsx": "b453de620b7b9cdea807244a28479e8fa0bc2a2dc2f08812434659bfbcfdcc0b",
-      "src/pages/ops/eventplan/usePolling.ts": "525e6f0effda4f0e771f083e6a3d24457c603015e7c6ab05f036768d28779695",
+      "src/pages/ops/eventplan/PlanForm.tsx": "c04ada139c560c1f9c1d8759b3153f91d301902c00aa43c0229f72dad691e3c3",
+      "src/pages/ops/eventplan/SectionPreview.tsx": "7aa22c1b578a84d3908581b985f0d3189730c2265763ff5a03045ccc9236461a",
+      "src/pages/ops/eventplan/RewriteModal.tsx": "aca3716bedfa7e62a2e5a3041687dfae72011c928a3bb889f4c042007cdfc138",
+      "src/pages/ops/eventplan/usePolling.ts": "3f25add72fb79a2173deca1837f5a8d7ceb968a863e21d282485b4d125ea5717",
       "src/pages/ops/eventplan/theme.ts": "b5fc1e1392447f6ae1c489f896ef00b7d23d0632a77239861f6f8b17e5086b65",
       "src/pages/ops/eventplan/copy.ts": "52343bf575480a641bf6ccd9682ca33d7211d031587af2af613ac7c977537b3b",
       "src/pages/styles/event-plan.css": "ccdeba0463662ba4d3b797c6f5fb7c5abaf5562caf9b35653bfd9819d3f42c1c",
       "src/domain/plan.ts": "332e6de5447da7b639b74f4e8288e488a4fed8fb0e84acda556c650b52df8b19",
-      "src/mock/eventPlanApi.ts": "2763d1c317fe9a6b3e67bb8c6948cebe0ff6ce03a6aeb36c0fdee0338c96a50f"
+      "src/mock/eventPlanApi.ts": "a376d3a688327c3b6afce3a94997dde6c03f785683960f8890d7b0d725387257"
     },
     "dist": {
       "assets/index-BymqTKo8.js": "03a8dbf95f0f048b152ff70e67f54eb922d6860acc5d87f4e97f41a17eb46504",
@@ -76,8 +76,8 @@
       "file": "evidence/screenshots/02-form-missing-hint.png",
       "width": 1600,
       "height": 1077,
-      "bytes": 46552,
-      "sha256": "581982daabc0a73afcdc350e83871fc1f9867c80c074eeb59ee518c051949e6b",
+      "bytes": 46596,
+      "sha256": "51107ba223aad74e7a0c8ef092e13b9058b27039a0c1cf536d9bb41f5b0f039d",
       "caption": "正文要求：missing_fields 返回后在对应控件旁显示「待确认」。空表单点「生成方案」后九项全部标记，任务未创建（无「生成中」画面）",
       "mode": "full",
       "element": null,
@@ -428,8 +428,8 @@
       "file": "evidence/screenshots/09-rewrite-modal-empty.png",
       "width": 1600,
       "height": 1000,
-      "bytes": 121519,
-      "sha256": "c37e441d3e834dc103289d3e8f08a7f0632f6651dd179ec019577faf4700b320",
+      "bytes": 121495,
+      "sha256": "7ad11e2915b1cf701c43a75126366a27672ff6b33ec7a37e4127404ce110a2b0",
       "caption": "正文要求：每章「重写本节」打开指令输入框。未填指令时提交入口 data-can-submit=false（只有一个提交入口）",
       "mode": "viewport",
       "element": null,

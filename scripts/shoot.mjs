@@ -22,7 +22,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { preview } from "vite";
 import { chromium } from "playwright-core";
-import { countExactPixels, readPng, sha256 } from "./png-pixels.ts";
+import { countExactPixels, readPng, sha256, sha256Text } from "./png-pixels.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
@@ -118,7 +118,8 @@ function fingerprint() {
     "src/mock/eventPlanApi.ts"
   ];
   const sources = {};
-  for (const f of files) sources[f] = sha256(join(ROOT, f));
+  // 归一化换行后再哈希：客户 clone 下来的换行与本机不同，原始字节会假红。
+  for (const f of files) sources[f] = sha256Text(join(ROOT, f));
 
   // dist 里的入口 JS / CSS：文件名带内容 hash，构建一变名字就变。记录名字与 sha，
   // 让「重新 build 但没重拍截图」同样成为测试失败。
@@ -126,7 +127,7 @@ function fingerprint() {
   const assets = [...html.matchAll(/(?:src|href)="\/(assets\/[^"]+)"/g)].map((m) => m[1]);
   if (assets.length === 0) throw new Error("dist/index.html 里没有引用任何 asset——先 npm run build");
   const dist = {};
-  for (const a of assets) dist[a] = sha256(join(ROOT, "dist", a));
+  for (const a of assets) dist[a] = sha256Text(join(ROOT, "dist", a));
 
   return { sources, dist };
 }
