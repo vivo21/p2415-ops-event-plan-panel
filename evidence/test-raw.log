@@ -1,5 +1,5 @@
 #2415 S5-OPS-012 — raw test output
-generated: 2026-12-10T00:04:15.462Z
+generated: 2026-12-10T01:36:41.999Z
 
 toolchain used for every command below
   node v22.23.4 (C:\Users\Hzj\.workbuddy\binaries\node\versions\22.23.4-6\node.exe)
@@ -33,23 +33,8 @@ exit=0
  ✓ tests/theme-parity.spec.ts > 红黄标记的颜色只有一个来源能被两边同时证明 > 未标记格子的边框也来自同一份声明
  ✓ tests/theme-parity.spec.ts > 红黄标记的颜色只有一个来源能被两边同时证明 > theme.ts 里声明的每个颜色都真的出现在 CSS 里（没有渲染不出来的死值）
  ✓ tests/theme-parity.spec.ts > 红黄标记的颜色只有一个来源能被两边同时证明 > 红与黄用的不是同一组颜色（否则截图分不出必须处理与建议处理）
- ✓ tests/domain-plan.spec.ts > 章节定义（正文点名） > 五个章节、顺序与名称逐字对工单
- ✓ tests/domain-plan.spec.ts > 章节定义（正文点名） > 每章都有列名，且列名都有中文表头
- ✓ tests/domain-plan.spec.ts > 章节定义（正文点名） > 列名不重复：同一章不能出现两列同名
- ✓ tests/domain-plan.spec.ts > 表单字段定义（正文点名） > 九个字段、标签逐字对工单
- ✓ tests/domain-plan.spec.ts > 表单字段定义（正文点名） > 「预计人数」是 4 个字而不是「人数」——正文用词要原样
+ ✓ tests/mock-api.spec.ts > 已有活动列表（正文：选择已有活动或手动填写） > 至少 2 个已有活动，且每个都带完整的九项预填
  ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 正文数字：45 次 × 2 秒 = 约 90 秒
- ✓ tests/domain-plan.spec.ts > 行数据与列名一致（检查器落点的前提） > mock 草稿里每一行的键集合去掉 id 后恰好等于该章声明的列名
- ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 首轮立即发起；间隔恰好 2000ms（1999ms 不增，补 1ms 才增）
- ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 第 44 次后仍在轮询；第 45 次后才超时；之后不再有第 46 次
- ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 慢响应不叠加请求：在途请求始终 ≤ 1，45 次后收敛
- ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 接口回 succeeded 就停止轮询，不再发多余请求
- ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 接口回 failed 也停止轮询
- ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 接口抛错（网络/404）不静默：进入 error 态并停止
- ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 卸载后不再发请求（不会给已卸载组件 setState）
- ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 重新生成作废上一轮：旧任务的迟到响应不覆盖新任务
- ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > stop() 之后不再发请求
- ✓ tests/ac2-polling.spec.tsx > 裁决层：什么算终态 > 只认接口给的 succeeded / failed
  ✓ tests/copy-ticket.spec.ts > 工单点名的中文文案逐字一致 > 「待确认」——正文：missing_fields 返回后在对应控件旁显示
  ✓ tests/copy-ticket.spec.ts > 工单点名的中文文案逐字一致 > 超时提示是正文原句，一个字都不能改
  ✓ tests/copy-ticket.spec.ts > 工单点名的中文文案逐字一致 > 章节按钮文案是「重写本节」
@@ -60,24 +45,31 @@ exit=0
  ✓ tests/copy-ticket.spec.ts > 接口回传的中文提示也是中文（正文：失败时显示接口返回的中文提示） > 失败提示为中文且可显示（非空、不是没填过的英文串）
  ✓ tests/copy-ticket.spec.ts > 接口回传的中文提示也是中文（正文：失败时显示接口返回的中文提示） > 重写缺指令的提示为中文
  ✓ tests/copy-ticket.spec.ts > 接口回传的中文提示也是中文（正文：失败时显示接口返回的中文提示） > 生成中标题不含英文
- ✓ tests/mock-api.spec.ts > 已有活动列表（正文：选择已有活动或手动填写） > 至少 2 个已有活动，且每个都带完整的九项预填
- ✓ tests/domain-plan.spec.ts > 行数据与列名一致（检查器落点的前提） > 检查器的每条问题都落在存在的单元格上（没有悬空标记）
- ✓ tests/domain-plan.spec.ts > 行数据与列名一致（检查器落点的前提） > 检查器同时覆盖红、黄两级，且都有字段级落点
- ✓ tests/domain-plan.spec.ts > 检查器落点判定严格（标记不能扩散） > section / row / field 三者全对才算命中
- ✓ tests/domain-plan.spec.ts > 检查器落点判定严格（标记不能扩散） > 同行不同列、同列不同行都不被连带染色
- ✓ tests/domain-plan.spec.ts > 检查器落点判定严格（标记不能扩散） > 同格多个问题时 error 压过 warning
- ✓ tests/domain-plan.spec.ts > 检查器落点判定严格（标记不能扩散） > misplacedIssues 能抓出拼错的列名与不存在的行
- ✓ tests/domain-plan.spec.ts > 状态机与路径 > timeout 是客户端状态，不属于接口会回的状态
- ✓ tests/domain-plan.spec.ts > 状态机与路径 > 去复核路径含 draft_id，且 draft_id 被转义
- ✓ tests/domain-plan.spec.ts > 任务状态显示的是中文，不是接口的枚举值 > 接口的每个状态都有中文名，且不含拉丁字母
+ ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 首轮立即发起；间隔恰好 2000ms（1999ms 不增，补 1ms 才增）
+ ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 第 44 次后仍在轮询；第 45 次后才超时；之后不再有第 46 次
+ ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 慢响应不叠加请求：在途请求始终 ≤ 1，45 次后收敛
+ ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 接口回 succeeded 就停止轮询，不再发多余请求
+ ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 接口回 failed 也停止轮询
+ ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 接口抛错（网络/404）不静默：进入 error 态并停止
+ ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 卸载后不再发请求（不会给已卸载组件 setState）
+ ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > 重新生成作废上一轮：旧任务的迟到响应不覆盖新任务
+ ✓ tests/ac2-polling.spec.tsx > AC2 轮询节奏与 45 次上限 > stop() 之后不再发请求
+ ✓ tests/ac2-polling.spec.tsx > 裁决层：什么算终态 > 只认接口给的 succeeded / failed
  ✓ tests/mock-api.spec.ts > 已有活动列表（正文：选择已有活动或手动填写） > 返回的是副本：页面改表单不会污染内置数据
  ✓ tests/mock-api.spec.ts > missing_fields（正文：返回后在对应控件旁显示「待确认」） > 字段齐全时回空数组并建任务
  ✓ tests/mock-api.spec.ts > missing_fields（正文：返回后在对应控件旁显示「待确认」） > 缺哪几项就回报哪几项，且名字是字段的规范 id
  ✓ tests/mock-api.spec.ts > missing_fields（正文：返回后在对应控件旁显示「待确认」） > 纯空格算缺，预计人数填 0 不算缺
  ✓ tests/mock-api.spec.ts > missing_fields（正文：返回后在对应控件旁显示「待确认」） > 缺字段时不建任务：不烧一次网关调用
  ✓ tests/mock-api.spec.ts > missing_fields（正文：返回后在对应控件旁显示「待确认」） > 未知场景回 422，不静默当成功处理
+ ✓ tests/domain-plan.spec.ts > 章节定义（正文点名） > 五个章节、顺序与名称逐字对工单
+ ✓ tests/domain-plan.spec.ts > 章节定义（正文点名） > 每章都有列名，且列名都有中文表头
+ ✓ tests/domain-plan.spec.ts > 章节定义（正文点名） > 列名不重复：同一章不能出现两列同名
+ ✓ tests/domain-plan.spec.ts > 表单字段定义（正文点名） > 九个字段、标签逐字对工单
+ ✓ tests/domain-plan.spec.ts > 表单字段定义（正文点名） > 「预计人数」是 4 个字而不是「人数」——正文用词要原样
  ✓ tests/mock-api.spec.ts > getJob 状态推进（正文：每 2 秒一次，最多 45 次） > success 脚本在 SUCCESS_AFTER_POLLS 次查询后出 draft_id
  ✓ tests/mock-api.spec.ts > getJob 状态推进（正文：每 2 秒一次，最多 45 次） > 失败脚本回中文提示，且提示非空可显示
+ ✓ tests/domain-plan.spec.ts > 行数据与列名一致（检查器落点的前提） > mock 草稿里每一行的键集合去掉 id 后恰好等于该章声明的列名
+ ✓ tests/domain-plan.spec.ts > 行数据与列名一致（检查器落点的前提） > 检查器的每条问题都落在存在的单元格上（没有悬空标记）
  ✓ tests/evidence.spec.ts > 截图清单本身可信 > 至少 13 张，覆盖正文点名的四种状态与 AC3 / AC4 口径
  ✓ tests/evidence.spec.ts > 截图清单本身可信 > 每张图的 sha256 与文件内容一致，且互不相同（不是同一张复制粘贴）
  ✓ tests/evidence.spec.ts > 截图清单本身可信 > 每张图都有 caption，且尺寸足够看清被断言的东西
@@ -105,7 +97,15 @@ exit=0
  ✓ tests/evidence.spec.ts > 截图与代码同源（不是另搭一套拍照界面） > 整页与视口截图的宽度等于清单声明的视口（脚本没有偷偷改窗口）
  ✓ tests/evidence.spec.ts > 截图与代码同源（不是另搭一套拍照界面） > 元素级特写截的是声明的那个章节卡片（不是随手裁的整页）
  ✓ tests/evidence.spec.ts > 截图与代码同源（不是另搭一套拍照界面） > 整节级问题在结果截图上以卡片顶部条目显示（不冒充字段级标记）
- ✓ tests/mock-api.spec.ts > getJob 状态推进（正文：每 2 秒一次，最多 45 次） > never_finishes 脚本查 60 次也不出终态（超时必须由客户端判定） 939ms
+ ✓ tests/domain-plan.spec.ts > 行数据与列名一致（检查器落点的前提） > 检查器同时覆盖红、黄两级，且都有字段级落点
+ ✓ tests/domain-plan.spec.ts > 检查器落点判定严格（标记不能扩散） > section / row / field 三者全对才算命中
+ ✓ tests/domain-plan.spec.ts > 检查器落点判定严格（标记不能扩散） > 同行不同列、同列不同行都不被连带染色
+ ✓ tests/domain-plan.spec.ts > 检查器落点判定严格（标记不能扩散） > 同格多个问题时 error 压过 warning
+ ✓ tests/domain-plan.spec.ts > 检查器落点判定严格（标记不能扩散） > misplacedIssues 能抓出拼错的列名与不存在的行
+ ✓ tests/domain-plan.spec.ts > 状态机与路径 > timeout 是客户端状态，不属于接口会回的状态
+ ✓ tests/domain-plan.spec.ts > 状态机与路径 > 去复核路径含 draft_id，且 draft_id 被转义
+ ✓ tests/domain-plan.spec.ts > 任务状态显示的是中文，不是接口的枚举值 > 接口的每个状态都有中文名，且不含拉丁字母
+ ✓ tests/mock-api.spec.ts > getJob 状态推进（正文：每 2 秒一次，最多 45 次） > never_finishes 脚本查 60 次也不出终态（超时必须由客户端判定） 934ms
  ✓ tests/mock-api.spec.ts > getJob 状态推进（正文：每 2 秒一次，最多 45 次） > 未知任务回 404 而不是空对象
  ✓ tests/mock-api.spec.ts > getJob 状态推进（正文：每 2 秒一次，最多 45 次） > 进度百分比单调不减，且不越过 100
  ✓ tests/mock-api.spec.ts > 草稿与分节重写（正文：每章节有「重写本节」） > 草稿恰好五个章节，标题与配置一致
@@ -117,64 +117,64 @@ exit=0
  ✓ tests/mock-api.spec.ts > mock 数据合规（【数据与保密】） > 活动与草稿文本里没有客户名称痕迹，也不含真实企业后缀
  ✓ tests/mock-api.spec.ts > mock 数据合规（【数据与保密】） > 两个实例的存储互相隔离（测试之间不串数据）
  ✓ tests/page-flow.spec.tsx > 顶部固定提示（正文原句） > 表单态：提示在场，生成按钮文案逐字
- ✓ tests/page-flow.spec.tsx > 顶部固定提示（正文原句） > 生成中：提示仍在场 359ms
- ✓ tests/page-flow.spec.tsx > 顶部固定提示（正文原句） > 失败态：提示仍在场 2219ms
- ✓ tests/page-flow.spec.tsx > 顶部固定提示（正文原句） > 结果态：提示仍在场 4236ms
+ ✓ tests/page-flow.spec.tsx > 顶部固定提示（正文原句） > 生成中：提示仍在场 354ms
+ ✓ tests/page-flow.spec.tsx > 顶部固定提示（正文原句） > 失败态：提示仍在场 2275ms
+ ✓ tests/page-flow.spec.tsx > 顶部固定提示（正文原句） > 结果态：提示仍在场 4252ms
  ✓ tests/page-flow.spec.tsx > 待确认提示（正文：missing_fields 返回后在对应控件旁显示） > 空表单点生成：九项全部标记，且每项的标记都在自己字段容器里
  ✓ tests/page-flow.spec.tsx > 待确认提示（正文：missing_fields 返回后在对应控件旁显示） > 缺字段时不建任务也不轮询（界面没有「生成中」）
  ✓ tests/page-flow.spec.tsx > 待确认提示（正文：missing_fields 返回后在对应控件旁显示） > 时间项能手输：输入框不是只读（allowInput 没开的话用户根本打不进字）
  ✓ tests/page-flow.spec.tsx > 待确认提示（正文：missing_fields 返回后在对应控件旁显示） > 时间项手输走「键入 + 回车」才会提交到组件状态
  ✓ tests/page-flow.spec.tsx > 待确认提示（正文：missing_fields 返回后在对应控件旁显示） > 填全后再生成：标记清零并进入生成中
- ✓ tests/ac3-marking.spec.tsx > AC3：标记只落在被点名的字段上 > 染色格子的集合恰好等于检查器给的字段级问题（既不少也不多） 8289ms
- ✓ tests/page-flow.spec.tsx > 结果态（AC1 的截图口径：5 张章节卡片 + 顶部提示） > 生成成功后出现 5 张章节卡片，标题逐字对工单 4241ms
- ✓ tests/page-flow.spec.tsx > 结果态（AC1 的截图口径：5 张章节卡片 + 顶部提示） > 每章都不是空的：正文点名的五章都要有行 4225ms
- ✓ tests/ac3-marking.spec.tsx > AC3：标记只落在被点名的字段上 > error 与 warning 各有落点：红黄两级都在字段上，不是只有章节角标 8097ms
- ✓ tests/page-flow.spec.tsx > 失败态（正文：显示接口返回的中文提示） > 失败提示就是接口原文，不是页面自造 2191ms
- ✓ tests/page-flow.spec.tsx > 超时态（正文原句 + 停止轮询） > 第 45 次后显示正文原句，并且不再有第 46 次请求 452ms
- ✓ tests/page-flow.spec.tsx > 超时态（正文原句 + 停止轮询） > 超时画面同时给出任务号，供「生成历史」查 439ms
- ✓ tests/page-flow.spec.tsx > 超时态（正文原句 + 停止轮询） > 超时提示本体没有任何英文词（TDesign 的 close 会把属性值印成按钮文字） 410ms
+ ✓ tests/ac3-marking.spec.tsx > AC3：标记只落在被点名的字段上 > 染色格子的集合恰好等于检查器给的字段级问题（既不少也不多） 8309ms
+ ✓ tests/page-flow.spec.tsx > 结果态（AC1 的截图口径：5 张章节卡片 + 顶部提示） > 生成成功后出现 5 张章节卡片，标题逐字对工单 4251ms
+ ✓ tests/page-flow.spec.tsx > 结果态（AC1 的截图口径：5 张章节卡片 + 顶部提示） > 每章都不是空的：正文点名的五章都要有行 4255ms
+ ✓ tests/ac3-marking.spec.tsx > AC3：标记只落在被点名的字段上 > error 与 warning 各有落点：红黄两级都在字段上，不是只有章节角标 8085ms
+ ✓ tests/page-flow.spec.tsx > 失败态（正文：显示接口返回的中文提示） > 失败提示就是接口原文，不是页面自造 2203ms
+ ✓ tests/page-flow.spec.tsx > 超时态（正文原句 + 停止轮询） > 第 45 次后显示正文原句，并且不再有第 46 次请求 475ms
+ ✓ tests/page-flow.spec.tsx > 超时态（正文原句 + 停止轮询） > 超时画面同时给出任务号，供「生成历史」查 446ms
+ ✓ tests/page-flow.spec.tsx > 超时态（正文原句 + 停止轮询） > 超时提示本体没有任何英文词（TDesign 的 close 会把属性值印成按钮文字） 458ms
  ✓ tests/page-flow.spec.tsx > 超时态（正文原句 + 停止轮询） > 界面自己数出轮询次数（截图与测试同一个证人）
  ✓ tests/page-flow.spec.tsx > 生成中的防重与只读 > 生成中再点「生成方案」不会开第二个任务
  ✓ tests/page-flow.spec.tsx > 生成中的防重与只读 > 同一拍里连点两次「生成方案」也只建一个任务（禁用态之外的重入锁）
  ✓ tests/page-flow.spec.tsx > 生成中的防重与只读 > 生成中表单控件禁用：需求不会和已提交的任务对不上
  ✓ tests/page-flow.spec.tsx > 选择已有活动（正文：选已有活动或手动填写） > 选中已有活动后九项都预填，且清掉旧的待确认标记
  ✓ tests/page-flow.spec.tsx > 选择已有活动（正文：选已有活动或手动填写） > 「手动填写」清空表单，回到逐项填
- ✓ tests/page-flow.spec.tsx > 分节重写（正文：打开指令输入框调用分节重写接口） > 点「重写本节」出现指令输入框，未填指令不能提交 4213ms
- ✓ tests/ac3-marking.spec.tsx > AC3：标记只落在被点名的字段上 > 标记不扩散：同行的其它格子、同列的其它行都不染色 8064ms
- ✓ tests/page-flow.spec.tsx > 分节重写（正文：打开指令输入框调用分节重写接口） > 填了指令才发出重写请求，且请求带该节 id 与指令原文 4244ms
- ✓ tests/page-flow.spec.tsx > 分节重写（正文：打开指令输入框调用分节重写接口） > 接口回 422 时显示它给的中文提示，弹窗不关 4212ms
- ✓ tests/ac3-marking.spec.tsx > AC3：标记只落在被点名的字段上 > 问题文案显示在被染色的格子里（标记旁边能看见为什么被标） 8051ms
- ✓ tests/page-flow.spec.tsx > 分节重写（正文：打开指令输入框调用分节重写接口） > 未填指令时点提交不发请求（按钮 disabled 之外的第二道闸） 4209ms
- ✓ tests/ac3-marking.spec.tsx > AC3：标记只落在被点名的字段上 > 整节级问题挂在卡片顶部，不冒充字段级标记 8047ms
- ✓ tests/page-flow.spec.tsx > 分节重写（正文：打开指令输入框调用分节重写接口） > 取消：关闭弹窗且不发请求 4218ms
- ✓ tests/page-flow.spec.tsx > 分节重写（正文：打开指令输入框调用分节重写接口） > 换一节重开弹窗，上一节的指令不残留 4235ms
- ✓ tests/ac3-marking.spec.tsx > AC3：标记只落在被点名的字段上 > 空值显示成「待补」而不是留白（截图上分得清是没填还是渲染丢了） 8045ms
- ✓ tests/page-flow.spec.tsx > AC4：去复核跳转含 draft_id > 跳转 URL 就是 /workbench/ai-review/<草稿 id>，且只有一个入口 4183ms
+ ✓ tests/page-flow.spec.tsx > 分节重写（正文：打开指令输入框调用分节重写接口） > 点「重写本节」出现指令输入框，未填指令不能提交 4226ms
+ ✓ tests/ac3-marking.spec.tsx > AC3：标记只落在被点名的字段上 > 标记不扩散：同行的其它格子、同列的其它行都不染色 8084ms
+ ✓ tests/page-flow.spec.tsx > 分节重写（正文：打开指令输入框调用分节重写接口） > 填了指令才发出重写请求，且请求带该节 id 与指令原文 4266ms
+ ✓ tests/ac3-marking.spec.tsx > AC3：标记只落在被点名的字段上 > 问题文案显示在被染色的格子里（标记旁边能看见为什么被标） 8070ms
+ ✓ tests/page-flow.spec.tsx > 分节重写（正文：打开指令输入框调用分节重写接口） > 接口回 422 时显示它给的中文提示，弹窗不关 4262ms
+ ✓ tests/page-flow.spec.tsx > 分节重写（正文：打开指令输入框调用分节重写接口） > 未填指令时点提交不发请求（按钮 disabled 之外的第二道闸） 4212ms
+ ✓ tests/ac3-marking.spec.tsx > AC3：标记只落在被点名的字段上 > 整节级问题挂在卡片顶部，不冒充字段级标记 8051ms
+ ✓ tests/page-flow.spec.tsx > 分节重写（正文：打开指令输入框调用分节重写接口） > 取消：关闭弹窗且不发请求 4225ms
+ ✓ tests/page-flow.spec.tsx > 分节重写（正文：打开指令输入框调用分节重写接口） > 换一节重开弹窗，上一节的指令不残留 4270ms
+ ✓ tests/ac3-marking.spec.tsx > AC3：标记只落在被点名的字段上 > 空值显示成「待补」而不是留白（截图上分得清是没填还是渲染丢了） 8057ms
+ ✓ tests/page-flow.spec.tsx > AC4：去复核跳转含 draft_id > 跳转 URL 就是 /workbench/ai-review/<草稿 id>，且只有一个入口 4233ms
  ✓ tests/page-flow.spec.tsx > AC4：去复核跳转含 draft_id > 没生成出草稿时不提供「去复核」入口（跳过去只会 404）
  ✓ tests/page-flow.spec.tsx > 交付页面上不出现 mock 控制面板 > 不给 devScenarioPicker 时，页面上没有任何场景开关
  ✓ tests/page-flow.spec.tsx > 交付页面上不出现 mock 控制面板 > 给了 devScenarioPicker 时才有开关（测试与取证的入口还在）
 
  Test Files  8 passed (8)
       Tests  124 passed (124)
-   Start at  08:04:18
-   Duration  61.26s (transform 3.42s, setup 2.14s, collect 21.42s, tests 100.27s, environment 6.47s, prepare 1.27s)
+   Start at  09:37:00
+   Duration  63.40s (transform 3.58s, setup 2.24s, collect 24.27s, tests 100.68s, environment 7.44s, prepare 1.38s)
 
 
 ========================================================================
 
 committed evidence files (sha256 of exactly these bytes)
 962f24aff7a3244d2ba4960e44af35c9a490c015b856b2b2a9b2af94e4b9df1c   36270B  evidence/screenshots/01-form-empty.png
-581982daabc0a73afcdc350e83871fc1f9867c80c074eeb59ee518c051949e6b   46552B  evidence/screenshots/02-form-missing-hint.png
+51107ba223aad74e7a0c8ef092e13b9058b27039a0c1cf536d9bb41f5b0f039d   46596B  evidence/screenshots/02-form-missing-hint.png
 fbb4e4b65026dd3710dc48cc50a316c5dc62eb3abbba642b4cc87e6e0e3db151   47541B  evidence/screenshots/03-generating.png
 49b4b284c604475ca8b222758004b2dcc69d0489ff32b2079ca2d8de59983feb   49062B  evidence/screenshots/04-timeout.png
 b98239557d9eb2676ef7ed1e8d1fdbcddd3d5c9f8ef5b25116362c36f767a00f   46961B  evidence/screenshots/05-failed.png
 b896444ea21d44107b935c3a9e716a5d2f55c16e51583eb13c7d1d86c1c500e1  141718B  evidence/screenshots/06-result-5-sections.png
 eb7c4a519589b6821e20abb3d55652f90603d80e01202a0f70cbaa89abe3ad2a   18320B  evidence/screenshots/07-ac3-error-marks.png
 640c930381b90d1cf2734a058cb463d4244a18cded93231c000bf9a9d434bc09   20704B  evidence/screenshots/08-ac3-warning-marks.png
-c37e441d3e834dc103289d3e8f08a7f0632f6651dd179ec019577faf4700b320  121519B  evidence/screenshots/09-rewrite-modal-empty.png
+7ad11e2915b1cf701c43a75126366a27672ff6b33ec7a37e4127404ce110a2b0  121495B  evidence/screenshots/09-rewrite-modal-empty.png
 f0326ab5cacc92ce93f82c6f368becd560213fefc8094fa498377972d87cf248  123901B  evidence/screenshots/10-rewrite-modal-filled.png
 868700870fab51ef0a44c4df2cb841a9ea9108b1777a28d41ef5e9e46e898900  120114B  evidence/screenshots/11-rewrite-done.png
 b0de6540e83026488dfa9ef13d9d80c40f7f3ec646c5f45135d2e426d2ad66bb  142096B  evidence/screenshots/12-go-review-draft-id.png
 bbef9b9e8431e4b1543ada59548c76720ae67a35b00530c76a5e28f1d51a00da   40877B  evidence/screenshots/13-activity-dropdown-open.png
-250819036dea89f81b00bdb0ec3f9c932fa70df8baffc880058255e4c8eef081   25037B  evidence/screenshots/manifest.json
+2b4e12e79c7e87ed8e657806e883f03c79a1b2a1684606d4e4f9985db129e122   25037B  evidence/screenshots/manifest.json
 b56ab1833714fe0c293ab00f75d80304fb7ff107a436240bdd3c76e84fc5e745    4062B  evidence/mutcheck-raw.log
