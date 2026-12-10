@@ -1,0 +1,16 @@
+# 依赖与构建产物不进库：客户 clone 后 npm install / npm run build 自己产出。
+node_modules/
+dist/
+
+# vitest 的 transform 缓存被包装脚本指到仓库内（见 scripts/vitest-run.mjs）
+.vitest-tmp/
+
+# tsc -b 的增量信息
+*.tsbuildinfo
+
+# vite 偶发留下的配置转写临时文件
+vite.config.ts.timestamp-*.mjs
+
+coverage/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,64 @@
+baseline: no mutation…
+baseline green: Test Files  8 passed (8)
+
+[ 1/55] caught  AC2: 轮询间隔从 2 秒缩到 1 秒（正文节奏被改）
+[ 2/55] caught  AC2: 上限从 45 次放宽到 60 次
+[ 3/55] caught  AC2: 到 45 次也不判超时（一直转圈）
+[ 4/55] caught  AC2: 超时后继续排下一次（停不下来）
+[ 5/55] caught  AC2: 卸载后不作废在途轮次
+[ 6/55] caught  AC2: 重新生成不作废上一轮（旧响应覆盖新任务）
+[ 7/55] caught  AC2: 每次轮询重置计数（永远数不到 45）
+[ 8/55] caught  AC2: 终态判定把 running 也算终态
+[ 9/55] caught  AC2: 超时提示换成别的中文（不是正文原句）
+[10/55] caught  AC2: 界面不显示超时提示（view 落回表单）
+[11/55] caught  AC3: 落点判定不再看 field（整行连带染色）
+[12/55] caught  AC3: 落点判定不再看 row_id（同列整柱染色）
+[13/55] caught  AC3: 红黄同级（error 被降级成 warning）
+[14/55] caught  AC3: 格子不再带染色属性（截图无从核对）
+[15/55] caught  AC3: 标记扩散到整章（不看行列）
+[16/55] caught  AC3: 红黄用同一组颜色（截图分不出必须处理）
+[17/55] caught  AC3: 章节缺中文表头（标记旁边没有可读列名）
+[18/55] caught  AC3: 整节级问题被冒充成字段级标记
+[19/55] caught  AC3: 行多出一列，与声明的列名不符
+[20/55] caught  AC4: 跳转路径不含 draft_id
+[21/55] caught  AC4: 页面不拼路径（接口字段残留两条来源）
+[22/55] caught  AC4: 没有草稿也提供「去复核」入口
+[23/55] caught  正文: 顶部固定提示被摘掉
+[24/55] caught  正文: 顶部提示文案改写（原句被润色）
+[25/55] caught  正文: 「重写本节」按钮文案改写
+[26/55] caught  正文: 「去复核」按钮文案改写
+[27/55] caught  正文: 「待确认」提示文案改写
+[28/55] caught  正文: 控件旁不再显示「待确认」（只剩汇总）
+[29/55] caught  正文: 章节少一章（五章变四章）
+[30/55] caught  正文: 表单字段少一项（九项变八项）
+[31/55] caught  正文: 章节卡片不再渲染行（空章节）
+[32/55] caught  正文: 草稿主题不再来自提交表单
+[33/55] caught  失败态: 页面自造提示顶替接口原文
+[34/55] caught  失败态: 接口不再回中文提示（空 message）
+[35/55] caught  生成中: 不再防重复提交（连点开多个任务）
+[36/55] caught  生成中: 按钮不再禁用（div 上的 disabled 语义失效也不管）
+[37/55] caught  重写: 组件内第二道指令闸被摘（空指令可发）
+[38/55] caught  重写: 接口对空指令放行（422 兜底没了）
+[39/55] caught  重写: 换一节时上一节指令残留
+[40/55] caught  重写: 会连带改写其它章节的问题
+[41/55] caught  missing_fields: 纯空格不再算缺（空字段被放行）
+[42/55] caught  missing_fields: 预计人数填 0 被当成缺
+[43/55] caught  missing_fields: 缺字段照样建任务（白烧网关调用）
+[44/55] caught  选已有活动: 预填不生效
+[45/55] caught  选已有活动: 旧的「待确认」标记不清
+[46/55] caught  已有活动: 返回内部对象引用（页面改动污染内置数据）
+[47/55] caught  任务不存在: 回空对象而不是 404
+[48/55] caught  状态机: timeout 被当成接口状态
+[49/55] caught  数据合规: 虚构数据混入真实企业后缀
+[50/55] caught  DatePicker: allowInput 关掉（时间项无法手输）
+[51/55] caught  提交按钮: tag="button" 被摘（disabled 对 div 无效）
+[52/55] caught  去复核: 出现第二个入口（跳转来源不唯一）
+[53/55] caught  生成中: 只摘重入锁（同一拍连点可建多个任务）
+[54/55] caught  章节入口: 专用计数属性被摘（前缀计数会把弹窗入口也算进来）
+[55/55] caught  证据: 顶部横幅借用标记黄（像素证据不再唯一）
+
+post-restore check (tree must be clean again)…
+after restore: Test Files  8 passed (8)
+
+55/55 mutations caught
+every mutation was caught by the named test — the assertions bite.

@@ -1,0 +1,341 @@
+/**
+ * 活动方案面板样式。
+ *
+ * 红 / 黄标记的颜色在这里出现一次，同时也在 src/pages/ops/eventplan/theme.ts
+ * 里出现一次：前者供渲染，后者供测试按像素核对截图。两边必须一致，
+ * tests/theme-parity.spec.ts 会把 CSS 里的十六进制读出来与 theme.ts 对齐——
+ * 改了任意一边而另一边没跟上，测试就红。
+ */
+
+.app-shell {
+  min-height: 100vh;
+  background: #f2f4f7;
+}
+
+.event-plan-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/*
+ * 顶部固定提示：正文要求「页面顶部固定提示」，所以 position: sticky。
+ *
+ * 配色刻意不用 theme.ts 的 ISSUE_COLORS。之前这里用的是黄色（#fff3d6 / #e37318），
+ * 结果每一张截图都带上六万多个「黄底像素」——按像素核对 AC3 的黄色标记时，
+ * 根本分不出那是标记还是横幅，「表单态截图上黄底为 0」这种断言也就无从成立。
+ * 标记色只留给标记本身，像素证据才是唯一的。
+ */
+.event-plan-page__banner {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 10px 20px;
+  background: #eef3fb;
+  border-bottom: 1px solid #3f7ed0;
+  color: #123a72;
+  font-weight: 600;
+}
+
+.event-plan-page__body {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 16px;
+  padding: 16px 20px 24px;
+  align-items: start;
+}
+
+.event-plan-page__left,
+.event-plan-page__right {
+  min-width: 0;
+}
+
+/* ---------------- 左侧表单 ---------------- */
+
+.plan-form,
+.event-plan-page__activity,
+.event-plan-page__actions {
+  background: #fff;
+  border: 1px solid #e5e8ef;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.plan-form__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.plan-form__title {
+  font-weight: 600;
+}
+
+.plan-form__clear {
+  border: 1px solid #c9ced8;
+  background: #fff;
+  border-radius: 4px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.plan-form__label {
+  display: block;
+  font-size: 12px;
+  color: #5b6472;
+  margin-bottom: 2px;
+}
+
+.plan-form__row {
+  margin-bottom: 10px;
+}
+
+.plan-form__field--missing {
+  border-left: 3px solid #d54941;
+  padding-left: 8px;
+  background: #fffafa;
+}
+
+.plan-form__missing {
+  margin: 4px 0 0;
+  color: #d54941;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.event-plan-page__scenario-options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.event-plan-page__missing-summary {
+  margin: 8px 0 0;
+  color: #d54941;
+  font-size: 12px;
+}
+
+/* ---------------- 右侧：生成中 ---------------- */
+
+.job-progress {
+  background: #fff;
+  border: 1px solid #e5e8ef;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.job-progress__title {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.job-progress__bar {
+  height: 8px;
+  background: #eef0f4;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.job-progress__fill {
+  height: 100%;
+  background: #0052d9;
+  transition: width 0.3s;
+}
+
+.job-progress__line {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #5b6472;
+}
+
+/* ---------------- 右侧：预览 ---------------- */
+
+.preview,
+.job-progress,
+.preview-empty {
+  min-width: 0;
+}
+
+.preview-empty {
+  background: #fff;
+  border: 1px dashed #c9ced8;
+  border-radius: 6px;
+  padding: 24px;
+  color: #7a8494;
+}
+
+.preview__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.preview__topic {
+  margin: 0;
+  font-size: 17px;
+}
+
+.section-card {
+  background: #fff;
+  border: 1px solid #e5e8ef;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.section-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.section-card__title {
+  margin: 0;
+  font-size: 14px;
+}
+
+.section-card__badges {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.section-card__badge {
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.section-card__badge--error {
+  background: #fbe3e3;
+  color: #8a1c1c;
+}
+
+.section-card__badge--warning {
+  background: #fff3d6;
+  color: #8a5210;
+}
+
+.section-card__badge--rewritten {
+  background: #e8f1ff;
+  color: #003c8f;
+}
+
+.section-card__section-issues {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  font-size: 12px;
+}
+
+.section-card__section-issue--error {
+  color: #8a1c1c;
+}
+
+.section-card__section-issue--warning {
+  color: #8a5210;
+}
+
+.section-card__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+}
+
+.section-card__th {
+  text-align: left;
+  padding: 4px 6px;
+  color: #5b6472;
+  border-bottom: 1px solid #e5e8ef;
+  font-weight: 600;
+}
+
+.section-card__cell {
+  padding: 4px 6px;
+  /* 边框色单独一行：截图的像素断言要能按属性名核对它（`border: 1px solid #dcdcdc`
+     这种简写让「声明源 vs 实际值」的核对没法用属性名定位）。 */
+  border: 1px solid;
+  border-color: #dcdcdc;
+  vertical-align: top;
+}
+
+/*
+ * 标记单元格。背景与边框色必须与 theme.ts 的 ISSUE_COLORS 逐字一致，
+ * 截图的像素断言才成立（tests/theme-parity.spec.ts 核对）。
+ */
+.section-card__cell--error {
+  background: #fbe3e3;
+  border-color: #d54941;
+}
+
+.section-card__cell--warning {
+  background: #fff3d6;
+  border-color: #e37318;
+}
+
+.section-card__cell--timeline-date {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.section-card__cell-issues {
+  margin: 3px 0 0;
+  padding-left: 14px;
+  font-size: 11px;
+  color: #8a1c1c;
+}
+
+.section-card__clean {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #2f7d32;
+}
+
+.preview__footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.preview__draft-id {
+  font-size: 12px;
+  color: #7a8494;
+}
+
+/* ---------------- 弹窗 ---------------- */
+
+.rewrite-modal__field {
+  margin-top: 8px;
+}
+
+.rewrite-modal__label {
+  display: block;
+  font-size: 12px;
+  color: #5b6472;
+  margin-bottom: 4px;
+}
+
+.rewrite-modal__hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #8a5210;
+}
+
+.rewrite-modal__error {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #8a1c1c;
+}
+
+.rewrite-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
